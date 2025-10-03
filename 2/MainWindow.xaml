@@ -1,0 +1,16 @@
+﻿<Window x:Class="NotificationApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Notification App" Height="250" Width="400">
+
+    <StackPanel Margin="20" VerticalAlignment="Center">
+        <!-- Кнопки -->
+        <Button Name="btnMessage" Content="Отправить сообщение" Margin="5" Click="btnMessage_Click"/>
+        <Button Name="btnCall" Content="Совершить звонок" Margin="5" Click="btnCall_Click"/>
+        <Button Name="btnEmail" Content="Отправить email" Margin="5" Click="btnEmail_Click"/>
+
+        <!-- Текстовое поле для вывода результата -->
+        <TextBlock Name="txtResult" Margin="10" FontSize="14" Foreground="Black"/>
+    </StackPanel>
+</Window>
+

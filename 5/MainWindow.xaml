@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+
+namespace WpfApp1
+{
+    public partial class MainWindow : Window
+    {
+        private Sorter sorter;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+            sorter = new Sorter();
+        }
+
+        private void SortButton_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var input = InputTextBox.Text.Split(',')
+                    .Select(s => int.Parse(s.Trim()))
+                    .ToList();
+
+                Sorter.SortDelegate sortMethod;
+
+                switch ((SortMethodComboBox.SelectedItem as ComboBoxItem)?.Content.ToString())
+                {
+                    case "Пузырьком":
+                        sortMethod = sorter.BubbleSort;
+                        break;
+                    case "Быстрая сортировка":
+                        sortMethod = sorter.QuickSort;
+                        break;
+                    default:
+                        MessageBox.Show("Выберите метод сортировки.");
+                        return;
+                }
+
+                var sorted = sortMethod(input);
+                ResultTextBox.Text = string.Join(", ", sorted);
+            }
+            catch
+            {
+                MessageBox.Show("Ошибка ввода. Убедитесь, что вы ввели числа через запятую.");
+            }
+        }
+    }
+}

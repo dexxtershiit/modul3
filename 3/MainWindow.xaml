@@ -1,0 +1,15 @@
+﻿<Window x:Class="TaskManagementApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Task Management" Height="250" Width="400">
+    <StackPanel Margin="20">
+        <!-- Поле для ввода задачи -->
+        <TextBox Name="txtTask" Margin="5" Height="25" Text="Получить конверт"/>
+
+        <!-- Выпадающий список действий -->
+        <ComboBox Name="comboActions" Margin="5" Height="25"/>
+
+        <!-- Кнопка -->
+        <Button Name="btnAddTask" Content="Добавить задачу" Margin="5" Height="30" Click="btnAddTask_Click"/>
+    </StackPanel>
+</Window>
